@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="District Digital Learning and Teacher Resource Hub for secondary schools.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Library | District Learning Hub</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --primary: #0c63b3;
+    --primary-dark: #0284c7;
+    --dark: #0c263b;
+    --light: #f1f2f4;
+    --text-dark: #1a1a1a;
+}
+    /* NAVBAR */
+    .navbar { background-color: var(--dark); color: #fff; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; z-index: 100; position: relative; }
+    .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; }
+    .logo-u { color: var(--primary); font-size: 2.2rem; line-height: 0; margin-right: 2px; position: relative; top: 4px; }
+    .main-nav { display: flex; gap: 1.2rem; margin-left: 3rem; }
+    .main-nav a { color: #ccc; text-decoration: none; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 20px; transition: all 0.3s ease; }
+    .main-nav a:hover, .main-nav a.active { color: #fff; }
+    .main-nav a.active { background-color: var(--primary); color: #fff; font-weight: 500; }
+    .menu-btn { background: none; border: none; cursor: pointer; display: none; flex-direction: column; gap: 5px; }
+    .menu-btn span { display: block; width: 25px; height: 2px; background-color: var(--primary); }
+
+    /* PAGE HEADER WITH IMAGE */
+    .page-header { padding: 5rem 6rem; background-color: var(--light); border-bottom: 2px solid #ddd; position: relative; background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=80'); background-size: cover; background-position: center; }
+    .page-header::before { content: ''; position: absolute; inset: 0; background: rgba(241, 242, 244, 0.88); }
+    .page-header-content { position: relative; z-index: 2; }
+    .page-title { font-size: 5rem; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 1rem; color: var(--dark); }
+    .page-subtitle { font-size: 1.2rem; color: #333; max-width: 800px; font-weight: 500; }
+
+    /* CONTENT GRID */
+    .content-wrap { padding: 4rem 6rem; flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+    
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+    
+    /* FORM STYLES */
+    .form-card { background: #fff; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 6px solid var(--primary); }
+    .form-card h2 { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .form-card p { color: #666; margin-bottom: 2rem; }
+    
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; background: #fafafa; transition: 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
+    
+    .btn-submit { background: var(--primary); color: #fff; border: none; padding: 1rem; border-radius: 8px; font-size: 1.1rem; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* INFO STYLES */
+    .info-card { background: var(--dark); color: #fff; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; flex-direction: column; }
+    .info-card h2 { font-size: 2rem; font-weight: 900; margin-bottom: 1.5rem; }
+    .info-item { margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon { font-size: 1.5rem; background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 8px; }
+    .info-text strong { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .info-text span { color: #aaa; font-size: 0.95rem; line-height: 1.5; }
+    
+    .map-placeholder { margin-top: auto; height: 150px; background: #222; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1px dashed #444; color: #666; font-weight: bold; }
+
+    /* NOTICEBOARD */
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 2rem; border-left: 6px solid var(--primary); padding-left: 1rem; }
+    .noticeboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .notice { background: #fff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--primary); }
+    .notice h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
+    .notice p { color: #666; font-size: 0.95rem; line-height: 1.5; }
+    .notice-date { font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 850px) {
+      .menu-btn { display: flex; }
+      
+      .main-nav {
+        display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background-color: var(--dark); padding: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2); gap: 0.5rem; margin-left: 0;
+      }
+      .main-nav.show { display: flex; }
+      .main-nav a { width: 100%; text-align: center; padding: 1rem; }
+
+      .navbar, .content-wrap { padding-left: 2rem; padding-right: 2rem; }
+      .page-header { padding: 4rem 2rem; }
+      .page-title { font-size: 3rem; }
+      .form-card, .info-card { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<header style="background:#0c63b3; color:white; padding:25px 5%; display:flex; align-items:center; gap:18px;">
+    <div style="width:70px; height:70px; border-radius:15px; background:white; color:#0c263b; display:flex; align-items:center; justify-content:center; font-size:25px; font-weight:800;">
+        DLH
+    </div>
+    <div>
+        <h1 style="font-size:32px; margin:0; color:white; font-weight:800;">
+            District Digital Learning Hub
+        </h1>
+        <p style="font-size:16px; margin:8px 0 0; color:#dbeafe;">
+            Learning resources • Teacher support • School information
+        </p>
+    </div>
+</header>
+  <header class="navbar">
+    <div class="logo"><span class="logo-u">d</span>hub</div>
+    <nav class="main-nav" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="library.html">Virtual Library</a>
+      <a href="teachers.html">Teacher Corner</a>
+      <a href="students.html">Student Corner</a>
+      <a href="contacts.html" class="active">Contacts</a>
+    </nav>
+    <button class="menu-btn" id="menuToggle"><span></span><span></span><span></span></button>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1 class="page-title">CONTACTS &<br>NOTICEBOARD.</h1>
+      <p class="page-subtitle">Get in touch with the Regional Educational Technology Office or check the latest district announcements.</p>
+    </div>
+  </section>
+
+  <main class="content-wrap">
+    
+    <div class="contact-grid">
+      <div class="form-card">
+        <h2>Send Us a Message</h2>
+        <p>Fill in the form below and our team will reply within 24 hours.</p>
+        
+        <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+          <div class="form-group">
+            <label for="name">Visitor's Full Name</label>
+            <input type="text" id="name" placeholder="E.g. John Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" required>
+              <option value="">-- Select your role --</option>
+              <option value="Student">Student</option>
+              <option value="Parent">Parent</option>
+              <option value="Teacher">Teacher</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject Area / Inquiry Topic</label>
+            <input type="text" id="subject" placeholder="E.g. Senior Two Chemistry Notes" required>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+
+      <div class="info-card">
+        <h2>Office Contacts</h2>
+        
+        <div class="info-item">
+          <div class="info-icon">🏢</div>
+          <div class="info-text">
+            <strong>Regional Educational Tech Office</strong>
+            <span>Plot 5, Education Road, District Headquarters</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">☎️</div>
+          <div class="info-text">
+            <strong>Phone</strong>
+            <span>+256 700 123 456</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <span>info@digitalhub.ug</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕒</div>
+          <div class="info-text">
+            <strong>Working Hours</strong>
+            <span>Mon–Fri 8:00am–5:00pm</span>
+          </div>
+        </div>
+
+        <div class="map-placeholder">📍 Map location here</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">District Announcements</h2>
+    <div class="noticeboard">
+      <div class="notice">
+        <span class="notice-date">15 Oct 2026</span>
+        <h4>Senior 4 Mock Examinations</h4>
+        <p>Mock exams begin on 15th November 2026 in all district secondary schools. Timetables have been distributed.</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-date">10 Oct 2026</span>
+        <h4>Teacher Training Workshop</h4>
+        <p>A one-day workshop on Competency-Based Teaching will be held on 20th November at the Regional Education Centre.</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-date">02 Oct 2026</span>
+        <h4>New Resources Uploaded</h4>
+        <p>New revision notes for Senior Two Chemistry and Senior Three Biology are now available in the Virtual Library.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT FOR MOBILE MENU -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
